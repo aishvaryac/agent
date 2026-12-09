@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS OPS — Standalone Python Control Tower</title>
+  <style>
+    :root { --bg:#090f1e; --card:#111b33; --border:#1f2e52; --text:#e2e8f0; --muted:#94a3b8; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:Inter,system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:24px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+    h1 { font-size:20px; letter-spacing:0.02em; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+    .kpi-label { color:var(--muted); font-size:12px; text-transform:uppercase; }
+    .kpi-val { font-size:22px; font-weight:700; margin-top:4px; }
+    form { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; align-items:end; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    input, select, button { width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--border); background:#0b1326; color:var(--text); font-size:13px; }
+    button { background:var(--blue); border:none; font-weight:600; cursor:pointer; }
+    button.sec { background:#1e293b; width:auto; padding:8px 14px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:11px; text-transform:uppercase; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:#1e293b; }
+    .err { color:#fca5a5; margin-top:8px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NEXUS OPS — Multi-Agent Control Tower (Flask + SQLite)</h1>
+      <div style="color:var(--muted);font-size:12px;margin-top:4px;">Deterministic Python Orchestrator • 6 Enterprise Agents</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="sec" onclick="runAgents()">Run AI Agents</button>
+      <button class="sec" onclick="resetDemo()">Reset Demo</button>
+    </div>
+  </header>
+
+  <div class="grid" id="kpis"></div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">Create Customer Order</h3>
+    <form id="orderForm">
+      <div>
+        <label>Product</label>
+        <select id="product_id"></select>
+      </div>
+      <div>
+        <label>Quantity (1-10000)</label>
+        <input id="qty" type="number" min="1" max="10000" value="40" required />
+      </div>
+      <div>
+        <label>Delivery Deadline</label>
+        <input id="due_date" type="date" required />
+      </div>
+      <div>
+        <label>Delivery Place</label>
+        <input id="delivery_place" type="text" value="Coimbatore, TN" required />
+      </div>
+      <div>
+        <button type="submit">Submit &amp; Run Agents</button>
+      </div>
+    </form>
+    <div id="orderErr" class="err"></div>
+  </div>
+
+  <div class="card">
+    <h3>Active Customer Orders</h3>
+    <table>
+      <thead><tr><th>Order</th><th>Product</th><th>Qty</th><th>Delivery Place</th><th>Due</th><th>Stage</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Human Approvals Queue</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Amount</th><th>Risk</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="approvalsBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const d = new Date(); d.setDate(d.getDate() + 18);
+    document.getElementById('due_date').value = d.toISOString().slice(0,10);
+
+    async function load() {
+      const res = await fetch('/api/state');
+      const s = await res.json();
+      const sel = document.getElementById('product_id');
+      if (!sel.options.length) {
+        s.products.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id; opt.textContent = `${p.id} — ${p.name}`;
+          sel.appendChild(opt);
+        });
+      }
+      document.getElementById('kpis').innerHTML = `
+        <div class="card"><div class="kpi-label">Revenue</div><div class="kpi-val">₹${Number(s.kpis.revenue).toLocaleString('en-IN')}</div></div>
+        <div class="card"><div class="kpi-label">Active Orders</div><div class="kpi-val">${s.kpis.orders}</div></div>
+        <div class="card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val">${s.kpis.pending}</div></div>
+        <div class="card"><div class="kpi-label">In Transit</div><div class="kpi-val">${s.kpis.in_transit}</div></div>
+        <div class="card"><div class="kpi-label">Anomalies</div><div class="kpi-val">${s.finance_summary.total_anomalies}</div></div>
+      `;
+      document.getElementById('ordersBody').innerHTML = s.orders.map(o => `
+        <tr>
+          <td>${o.id}</td><td>${o.product_name}</td><td>${o.qty}</td><td>${o.delivery_place}</td><td>${o.due_date}</td>
+          <td>Stage ${o.stage_index}/7</td><td><span class="pill">${o.status}</span></td>
+          <td>
+            ${o.status==='in_transit'||o.status==='at_risk' ? `<button class="sec" onclick="advance('${o.id}','receive_materials')">Start Production</button>` : ''}
+            ${o.status==='in_production' ? `<button class="sec" onclick="advance('${o.id}','dispatch_order')">Final Dispatch</button>` : ''}
+          </td>
+        </tr>`).join('');
+      document.getElementById('approvalsBody').innerHTML = s.approvals.map(a => `
+        <tr>
+          <td>${a.id}</td><td>${a.title}</td><td>₹${Number(a.amount).toLocaleString('en-IN')}</td>
+          <td><span class="pill">${a.risk_level.toUpperCase()}</span></td><td>${a.status}</td>
+          <td>${a.status==='pending' ? `<button class="sec" onclick="decide('${a.id}','approve')">Approve</button> <button class="sec" onclick="decide('${a.id}','reject')">Reject</button>` : a.decided_by}</td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('orderErr').textContent = '';
+      const res = await fetch('/api/orders', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          product_id: document.getElementById('product_id').value,
+          qty: Number(document.getElementById('qty').value),
+          due_date: document.getElementById('due_date').value,
+          delivery_place: document.getElementById('delivery_place').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) document.getElementById('orderErr').textContent = data.error || 'Failed';
+      await load();
+    });
+
+    async function decide(id, decision) {
+      await fetch(`/api/approvals/${id}/decide`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({decision, decided_by:'Manager'}) });
+      await load();
+    }
+    async function advance(id, action) {
+      await fetch(`/api/orders/${id}/advance`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action}) });
+      await load();
+    }
+    async function runAgents() { await fetch('/api/agents/run', { method:'POST' }); await load(); }
+    async function resetDemo() { await fetch('/api/reset', { method:'POST' }); await load(); }
+    load();
+  </script>
+</body>
+</html>

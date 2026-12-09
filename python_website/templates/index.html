@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS OPS — Smarter Enterprise Operations Powered by AI Agents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', sans-serif; }
+      h1, h2, h3, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+      .nexus-canvas {
+        background:
+          radial-gradient(ellipse 75% 42% at 12% 10%, rgba(196, 181, 253, 0.34) 0%, transparent 65%),
+          radial-gradient(ellipse 60% 35% at 88% 12%, rgba(96, 165, 250, 0.28) 0%, transparent 65%),
+          linear-gradient(180deg, #eff2ff 0%, #f5f6ff 32%, #ebf0ff 64%, #e6ebff 100%);
+      }
+      .nexus-purple-btn {
+        background: linear-gradient(95deg, #7c3aed 0%, #5b3df5 46%, #2563eb 100%);
+        box-shadow: 0 10px 26px -6px rgba(91, 61, 245, 0.58);
+      }
+      .nexus-soft-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 246, 255, 0.8) 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        box-shadow: 0 12px 32px -10px rgba(79, 70, 229, 0.13);
+      }
+      .nexus-dark-card {
+        background: linear-gradient(135deg, #060e33 0%, #0b1448 56%, #131c66 100%);
+      }
+    </style>
+  </head>
+  <body class="nexus-canvas text-[#091138] antialiased overflow-x-hidden">
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="pointer-events-none absolute right-0 top-0 hidden h-[560px] w-[60%] lg:block">
+        <img src="/assets/hero-team-office.png" alt="" class="h-full w-full object-cover object-left-top" />
+        <div class="absolute inset-y-0 left-0 w-44" style="background: linear-gradient(90deg, #eff2ff 0%, rgba(239,242,255,0) 100%);"></div>
+      </div>
+
+      <header class="relative z-30 mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-6 py-5 lg:px-10">
+        <a href="#home" class="flex items-center gap-2.5">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7c3aed] via-[#3b82f6] to-[#0ea5e9] font-display text-xl font-black text-white">N</span>
+          <div class="leading-tight">
+            <div class="font-display text-[21px] font-extrabold text-[#091138]">NEXUS OPS</div>
+            <div class="text-[10.5px] font-semibold text-[#28386d]">Automate &middot; Coordinate &middot; Optimize</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-2 text-sm font-semibold">
+          <a href="#home" class="rounded-full bg-gradient-to-r from-[#7c3aed] to-[#6366f1] px-4 py-1.5 text-white shadow">Home</a>
+          <a href="#about" class="px-3 py-1.5 text-[#0c1642] hover:text-[#4f46e5]">About</a>
+          <a href="#capabilities" class="px-3 py-1.5 text-[#0c1642] hover:text-[#4f46e5]">Solutions</a>
+          <a href="#capabilities" class="px-3 py-1.5 text-[#0c1642] hover:text-[#4f46e5]">Products</a>
+          <a href="#highlights" class="px-3 py-1.5 text-[#0c1642] hover:text-[#4f46e5]">Insights</a>
+          <button type="button" onclick="openContact()" class="px-3 py-1.5 text-[#0c1642] hover:text-[#4f46e5]">Contact</button>
+        </nav>
+
+        <button type="button" onclick="openContact()" class="rounded-full bg-[#090f33] px-5 py-2.5 text-sm font-semibold text-white shadow-lg">
+          Get in Touch &rarr;
+        </button>
+      </header>
+
+      <div class="relative z-10 mx-auto max-w-[1380px] px-6 pt-6 pb-12 lg:px-10">
+        <div class="max-w-[520px]">
+          <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-[#ede9fe] px-4 py-1.5 text-xs font-semibold text-[#1e1b4b]">
+            AI-Powered Enterprise Platform
+          </div>
+          <h1 class="mt-4 font-display text-[54px] font-black leading-none text-[#080f36] sm:text-[68px]">
+            NEXUS <span class="bg-gradient-to-r from-[#6d28d9] via-[#4f46e5] to-[#0ea5e9] bg-clip-text text-transparent">OPS</span>
+          </h1>
+          <p class="mt-3 font-display text-[25px] font-bold leading-snug text-[#0b1340]">
+            Smarter Enterprise Operations.<br />Powered by AI Agents.
+          </p>
+          <p class="mt-3 max-w-[440px] text-[15px] leading-relaxed text-[#2c385a]">
+            Unify your business operations with intelligent multi-agent collaboration &mdash; inventory, finance, procurement and more, all in one powerful platform.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-5">
+            <a href="#capabilities" class="nexus-purple-btn rounded-full px-7 py-3.5 text-sm font-semibold text-white">Explore Platform &rarr;</a>
+            <button type="button" onclick="openContact('Watch Demo')" class="font-bold text-sm text-[#0c1642]">&#9654; Watch Demo</button>
+          </div>
+        </div>
+
+        <div class="mx-auto mt-12 grid max-w-[960px] grid-cols-1 divide-y divide-indigo-200/70 rounded-3xl border border-white bg-white/90 px-6 py-4 shadow-xl sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:rounded-full">
+          {% for metric in hero_metrics %}
+          <div class="px-4 py-2 text-center">
+            <div class="font-display text-base font-bold text-[#0b1340]">{{ metric.title }}</div>
+            <div class="text-xs font-medium text-[#3b4b75]">{{ metric.subtitle }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="px-6 py-12 lg:px-10">
+      <div class="mx-auto max-w-[1380px]">
+        <div class="text-center">
+          <h2 class="font-display text-[32px] font-extrabold text-[#0c1a58]">Our Core AI Capabilities</h2>
+          <p class="mt-1 text-sm font-semibold text-[#2a3b6e]">Powering Enterprise Excellence with AI</p>
+        </div>
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          {% for cap in capabilities %}
+          <article class="nexus-soft-card flex flex-col items-center rounded-[22px] px-4 py-6 text-center">
+            <h3 class="font-display text-[15px] font-bold text-[#0b1340]">{{ cap.title }}</h3>
+            <p class="mt-2 flex-1 text-xs text-[#3c4d7a]">{{ cap.description }}</p>
+            <button type="button" onclick="openContact('{{ cap.title }}')" class="mt-4 flex h-7 w-7 items-center justify-center rounded-full border border-indigo-200 bg-white text-xs text-[#2563eb]">&rarr;</button>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- About + Dashboard -->
+    <section id="about" class="px-6 py-12 lg:px-10">
+      <div class="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <div class="inline-flex rounded-full border border-indigo-200 bg-[#ede9fe] px-4 py-1.5 text-xs font-semibold text-[#1e1b4b]">About NEXUS OPS</div>
+          <h2 class="mt-4 font-display text-[32px] font-extrabold leading-tight text-[#091138]">More Than Technology &mdash; A Smarter Enterprise Partner</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#2e3c62]">NEXUS OPS connects all business functions with AI-powered intelligence, helping you make faster decisions, optimize operations and achieve more.</p>
+          <button type="button" onclick="openContact('About NEXUS OPS')" class="nexus-purple-btn mt-6 rounded-full px-7 py-3 text-sm font-semibold text-white">Know More &rarr;</button>
+        </div>
+        <div class="nexus-dark-card rounded-[24px] p-6 text-white shadow-2xl ring-2 ring-white lg:col-span-8">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl bg-white/10 p-4"><div class="text-xs text-blue-200">Total Orders</div><div class="font-display text-2xl font-bold">1,248</div><div class="text-xs text-emerald-400">+12.9%</div></div>
+            <div class="rounded-2xl bg-white/10 p-4"><div class="text-xs text-blue-200">On-Time Delivery</div><div class="font-display text-2xl font-bold">96.7%</div><div class="text-xs text-emerald-400">+1.3%</div></div>
+            <div class="rounded-2xl bg-white/10 p-4"><div class="text-xs text-blue-200">Avg Response</div><div class="font-display text-2xl font-bold">2.3 sec</div><div class="text-xs text-amber-400">-18.2%</div></div>
+          </div>
+          <div class="mt-5 rounded-2xl bg-white/5 p-5 text-sm text-indigo-200">Operations Overview &middot; NEXUS OPS AI Multi-Agent Telemetry</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Highlights -->
+    <section id="highlights" class="px-6 py-12 lg:px-10">
+      <div class="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <div class="inline-flex rounded-full border border-indigo-200 bg-[#ede9fe] px-4 py-1.5 text-xs font-semibold text-[#1e1b4b]">Project Highlights</div>
+          <h2 class="mt-4 font-display text-[30px] font-extrabold text-[#091138]">Intelligent. Predictive. Powerful.</h2>
+          <p class="mt-3 text-sm text-[#2e3c62]">Gain real-time visibility and take proactive actions with advanced AI analytics.</p>
+          <button type="button" onclick="openContact('Explore Features')" class="nexus-purple-btn mt-6 rounded-full px-7 py-3 text-sm font-semibold text-white">Explore Features &rarr;</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5 lg:col-span-8">
+          {% for title in highlights %}
+          <div class="nexus-soft-card flex items-center justify-center rounded-[22px] p-5 text-center font-display text-sm font-bold text-[#0b1340]">{{ title }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose + CTA -->
+    <section class="px-6 pt-8 pb-16 lg:px-10">
+      <div class="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="text-center">
+            <h2 class="font-display text-[28px] font-extrabold text-[#0c1a58]">Why Choose NEXUS OPS?</h2>
+            <p class="mt-1 text-sm font-semibold text-[#2a3b6e]">Build for Smarter, Faster and More Efficient Business</p>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5">
+            {% for item in why_choose %}
+            <div class="nexus-soft-card flex items-center justify-center rounded-[22px] p-5 text-center font-display text-xs font-bold text-[#0b1340]">{{ item }}</div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="nexus-dark-card rounded-[24px] p-8 text-white shadow-xl lg:col-span-4">
+          <h3 class="font-display text-2xl font-bold">Ready to Transform Your Business?</h3>
+          <p class="mt-2 text-sm text-indigo-100/85">Let's build a smarter, more efficient future together.</p>
+          <button type="button" onclick="openContact('Business Transformation')" class="mt-6 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#091138]">Contact Us &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="rounded-t-[28px] bg-[#060d2e] px-6 py-8 text-white lg:px-10">
+      <div class="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 lg:flex-row">
+        <div>
+          <div class="font-display text-lg font-extrabold">NEXUS OPS</div>
+          <div class="text-[10.5px] text-indigo-200/80">Automate &middot; Coordinate &middot; Optimize</div>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs text-indigo-100/85">
+          <a href="#home">Home</a><span>|</span>
+          <a href="#about">About</a><span>|</span>
+          <a href="#capabilities">Solutions</a><span>|</span>
+          <a href="#capabilities">Products</a><span>|</span>
+          <a href="#highlights">Insights</a><span>|</span>
+          <button type="button" onclick="openContact()">Contact</button>
+        </div>
+      </div>
+      <div class="mx-auto mt-6 max-w-[1380px] border-t border-white/10 pt-5 text-center text-xs text-indigo-200/75">
+        &copy; 2025 NEXUS OPS. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060b28]/75 p-4 backdrop-blur-sm">
+      <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-bold text-[#091138]">Get in Touch</h3>
+          <button type="button" onclick="closeContact()" class="text-slate-400 hover:text-slate-700">&times;</button>
+        </div>
+        <form id="contactForm" class="mt-4 space-y-3">
+          <input id="cName" required placeholder="Full Name" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+          <input id="cEmail" type="email" required placeholder="Work Email" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+          <input id="cTopic" placeholder="Topic" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+          <p id="cStatus" class="text-xs font-medium text-indigo-700"></p>
+          <button type="submit" class="nexus-purple-btn w-full rounded-full py-2.5 text-sm font-semibold text-white">Send Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function openContact(topic = '') {
+        document.getElementById('cTopic').value = topic || 'Platform Walkthrough';
+        document.getElementById('cStatus').textContent = '';
+        const modal = document.getElementById('contactModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeContact() {
+        const modal = document.getElementById('contactModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.getElementById('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('cName').value,
+            email: document.getElementById('cEmail').value,
+            topic: document.getElementById('cTopic').value,
+          }),
+        });
+        const data = await res.json();
+        document.getElementById('cStatus').textContent = data.ok ? data.message : data.error;
+      });
+    </script>
+  </body>
+</html>

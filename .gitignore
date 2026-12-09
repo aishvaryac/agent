@@ -12,3 +12,5 @@ coverage/
 
 # Large generated assets
 public/assets/aistudio/
+
+.vercel

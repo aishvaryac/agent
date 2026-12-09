@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #eef1ff;
+    color: #091138;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Signature NEXUS OPS luminous lavender-purple surface styles */
+.nexus-page-bg {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(167, 139, 250, 0.34), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(96, 165, 250, 0.32), transparent 42%),
+    radial-gradient(circle at 50% 45%, rgba(196, 181, 253, 0.25), transparent 55%),
+    radial-gradient(circle at 82% 80%, rgba(129, 140, 248, 0.28), transparent 46%),
+    linear-gradient(180deg, #eef2ff 0%, #f5f3ff 42%, #eef2ff 78%, #e6ebff 100%);
+}
+
+.nexus-glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 248, 255, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 34px rgba(79, 70, 229, 0.09),
+    0 2px 8px rgba(15, 23, 82, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+}
+
+.nexus-purple-btn {
+  background: linear-gradient(95deg, #7c3aed 0%, #5b46f6 52%, #2563eb 100%);
+  box-shadow: 0 10px 26px rgba(109, 40, 217, 0.34);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.nexus-purple-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 32px rgba(109, 40, 217, 0.44);
+}
+
+.nexus-purple-btn:active {
+  transform: scale(0.985);
+}
+
+.nexus-dark-dashboard {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.35), transparent 46%),
+    radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(135deg, #090e38 0%, #0d164c 52%, #070b2b 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 60px rgba(30, 27, 75, 0.32),
+    0 0 0 1px rgba(129, 140, 248, 0.35);
+}
+
+.nexus-cta-dark-card {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(124, 58, 237, 0.48), transparent 52%),
+    radial-gradient(circle at 14% 84%, rgba(37, 99, 235, 0.38), transparent 54%),
+    linear-gradient(135deg, #080d33 0%, #111854 55%, #191053 100%);
+  box-shadow: 0 22px 54px rgba(15, 23, 82, 0.32);
+}
+
+.nexus-sidebar-bg {
+  background:
+    radial-gradient(circle at 30% 85%, rgba(124, 58, 237, 0.38), transparent 48%),
+    radial-gradient(circle at 80% 15%, rgba(37, 99, 235, 0.28), transparent 45%),
+    linear-gradient(180deg, #0b0d38 0%, #10134d 48%, #070829 100%);
+}

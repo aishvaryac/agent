@@ -1,4 +1,12 @@
 const TOKEN_KEY = 'nexus_ops_jwt_token';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+function resolveApiUrl(input) {
+  if (!API_BASE_URL || typeof input !== 'string' || /^https?:\/\//i.test(input)) {
+    return input;
+  }
+  return `${API_BASE_URL}${input.startsWith('/') ? input : `/${input}`}`;
+}
 
 export function getStoredToken() {
   try {
@@ -29,5 +37,5 @@ export async function authFetch(input, init = {}) {
   if (init.body && typeof init.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  return fetch(input, { ...init, headers });
+  return fetch(resolveApiUrl(input), { ...init, headers });
 }

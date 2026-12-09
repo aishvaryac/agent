@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: nexus-ops-backend
+    runtime: python
+    plan: 0.5c-512mb
+    region: singapore
+    branch: nexus-ops-control-tower
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    disk:
+      name: nexus-ops-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NEXUS_ENV
+        value: production
+      - key: OPS_DB_PATH
+        value: /var/data/ops_control_tower.db
+      - key: MONGO_DB
+        value: nexus_ops_enterprise
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false

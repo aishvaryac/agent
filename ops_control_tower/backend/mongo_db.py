@@ -52,7 +52,6 @@ def format_date_time(dt: datetime | None = None) -> tuple[str, str, str]:
     )
 
 
-<<<<<<< HEAD
 def _build_mongo_client(uri: str) -> MongoClient:
     kwargs: dict[str, Any] = {"serverSelectionTimeoutMS": 5000}
     lower_uri = uri.lower()
@@ -71,24 +70,13 @@ def get_mongo_client() -> MongoClient:
     uri = (os.environ.get("MONGO_URI") or os.environ.get("MONGO_URL") or DEFAULT_MONGO_URI).strip()
     if _client is None:
         _client = _build_mongo_client(uri)
-=======
-def get_mongo_client() -> MongoClient:
-    global _client
-    uri = os.environ.get("MONGO_URI", DEFAULT_MONGO_URI)
-    if _client is None:
-        _client = MongoClient(uri, serverSelectionTimeoutMS=5000)
->>>>>>> 5d881e4 (Initial commit)
     return _client
 
 
 def get_mongo_db() -> Database:
-<<<<<<< HEAD
     db_name = (
         os.environ.get("MONGO_DB_NAME") or os.environ.get("MONGO_DB") or DEFAULT_MONGO_DB_NAME
     ).strip()
-=======
-    db_name = os.environ.get("MONGO_DB_NAME", DEFAULT_MONGO_DB_NAME)
->>>>>>> 5d881e4 (Initial commit)
     return get_mongo_client()[db_name]
 
 
@@ -98,12 +86,8 @@ def reset_mongo_client_for_tests(uri: str | None = None, db_name: str | None = N
         os.environ["MONGO_URI"] = uri
     if db_name:
         os.environ["MONGO_DB_NAME"] = db_name
-<<<<<<< HEAD
     target_uri = (os.environ.get("MONGO_URI") or os.environ.get("MONGO_URL") or DEFAULT_MONGO_URI).strip()
     _client = _build_mongo_client(target_uri)
-=======
-    _client = MongoClient(os.environ.get("MONGO_URI", DEFAULT_MONGO_URI), serverSelectionTimeoutMS=5000)
->>>>>>> 5d881e4 (Initial commit)
     return get_mongo_db()
 
 

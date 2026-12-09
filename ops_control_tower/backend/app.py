@@ -55,9 +55,26 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(admin_bp)
 
 
+@app.after_request
+def add_cors_headers(response):
+    allowed_origins = {
+        origin.strip().rstrip("/")
+        for origin in os.environ.get("FRONTEND_ORIGINS", "").split(",")
+        if origin.strip()
+    }
+    request_origin = request.headers.get("Origin", "").strip().rstrip("/")
+    if request_origin and request_origin in allowed_origins:
+        response.headers["Access-Control-Allow-Origin"] = request_origin
+        response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        response.vary.add("Origin")
+    return response
+
+
 def _ensure_db() -> None:
-    if not os.path.exists(DEFAULT_DB_PATH):
-        seed_database(DEFAULT_DB_PATH)
+    db_path = os.environ.get("OPS_DB_PATH") or DEFAULT_DB_PATH
+    if not os.path.exists(db_path):
+        seed_database(db_path)
     try:
         seed_default_mongo_data(get_mongo_db())
     except Exception:
@@ -551,7 +568,8 @@ def api_run_agents():
 @require_admin
 def api_reset():
     try:
-        seed_database(DEFAULT_DB_PATH)
+        db_path = os.environ.get("OPS_DB_PATH") or DEFAULT_DB_PATH
+        seed_database(db_path)
         try:
             reset_synced_mongo_collections(get_mongo_db())
         except Exception:

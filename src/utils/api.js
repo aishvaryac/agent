@@ -1,8 +1,8 @@
 const TOKEN_KEY = 'nexus_ops_jwt_token';
 
-// Vercel hosts the React app; Flask runs separately on Render.
-// Configure VITE_API_BASE_URL in Vercel to override this deployment URL.
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://agent-1-emga.onrender.com')
+// When deployed on Vercel, use the same-origin /api Flask function.
+// VITE_API_BASE_URL can still override it for a separate backend.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '')
   .trim()
   .replace(/\/+$/, '');
 

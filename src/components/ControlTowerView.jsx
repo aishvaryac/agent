@@ -2539,7 +2539,7 @@ export default function ControlTowerView({
                           <strong>Predictive &amp; Multi-Agent Engines:</strong> EWMA burn-rate stockout forecasting, Z-score invoice outlier detection, Butterfly Effect 4-tier cascade propagation, and 4-round Nash Agent Negotiation Engine.
                         </li>
                         <li>
-                          <strong>NEXOS Local AI Copilot (<code>llm.py</code>):</strong> Ollama synthesis over verified SQLite + MongoDB snapshots with zero-error deterministic offline fallback.
+                          <strong>Generative AI Copilot (<code>llm.py</code>):</strong> Optional Gemini synthesis over verified SQLite + MongoDB snapshots with zero-error deterministic offline fallback.
                         </li>
                       </ul>
                     </div>

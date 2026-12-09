@@ -10,7 +10,7 @@ from backend.agents.ops import compute_capacity_schedule
 from backend.agents.procurement import compute_quotes_matrix
 from backend.agents.transport import plan_corridor_consolidation
 from backend.db import log_agent, utc_now_iso
-from backend.nexos import generate
+from backend.llm import _call_gemini
 
 SCENARIO_LABELS = {
     "supplier_delay": "Supplier Lead-Time Delay Shock",
@@ -381,12 +381,10 @@ def run_butterfly_effect(
             }
         )
     )
-    try:
-        ai_text = str(generate(prompt, temperature=0.2).get("answer") or "").strip()
-        if ai_text:
-            ai_mode = "ollama"
-    except RuntimeError:
-        pass
+    gem = _call_gemini(prompt, timeout=3.5)
+    if gem:
+        ai_mode = "gemini"
+        ai_text = gem
 
     scenario_id = f"BFY-{uuid.uuid4().hex[:6].upper()}"
     with conn:

@@ -10,7 +10,7 @@ from backend.agents.ops import compute_capacity_schedule
 from backend.agents.procurement import evaluate_split_sourcing
 from backend.agents.transport import select_vehicle_and_trips
 from backend.db import log_agent, utc_now_iso
-from backend.nexos import generate
+from backend.llm import _call_gemini
 
 POLICY_PRESETS = {
     "balanced": {"cost": 0.40, "speed": 0.30, "reliability": 0.20, "sustainability": 0.10},
@@ -384,16 +384,13 @@ def run_agent_negotiation(
     )
     ai_mode = "deterministic"
     ai_summary = fallback_expl
-    try:
-        ollama_text = str(generate(
-            f"Summarize this multi-agent procurement negotiation in 2 concise sentences without inventing numbers: {fallback_expl}",
-            temperature=0.2,
-        ).get("answer") or "").strip()
-        if ollama_text:
-            ai_mode = "ollama"
-            ai_summary = ollama_text
-    except RuntimeError:
-        pass
+    gem = _call_gemini(
+        f"Summarize this multi-agent procurement negotiation in 2 concise sentences without inventing numbers: {fallback_expl}",
+        timeout=3.0,
+    )
+    if gem:
+        ai_mode = "gemini"
+        ai_summary = gem
 
     payload = {
         "id": neg_id,

@@ -18,7 +18,6 @@ import {
 import ControlTowerView from './components/ControlTowerView.jsx';
 import { AuthView } from './components/AuthView.jsx';
 import { AdminDashboardView } from './components/AdminDashboardView.jsx';
-import NexosLLMView from './components/NexosLLMView.jsx';
 import { authFetch, getStoredToken, setStoredToken } from './utils/api.js';
 import {
   CORE_CAPABILITIES,
@@ -124,10 +123,6 @@ export default function App() {
     setContactTopic(topic || '');
     setContactOpen(true);
   };
-
-  if (view === 'nexos-llm') {
-    return <NexosLLMView onBackHome={() => { setView('home'); setActiveNav('Home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />;
-  }
 
   if (view === 'login') {
     return (

@@ -11,7 +11,7 @@ NEXUS OPS unifies **Inventory**, **Procurement**, **Transport**, **Finance**, an
 - **Polyglot Persistence (Single Unified Telemetry Story):**
   - **SQLite (`ops_control_tower/data.db`, WAL mode):** ACID transactions for orders, Bills of Materials (BOM), stock reservations (`order_reservations`), stock movements (`stock_movements`), vendor quotes, Purchase Orders, vendor-grouped shipments, material receipts, finished-goods dispatches, invoices, approvals, `agent_negotiations`, and `agent_log`.
   - **MongoDB (`nexus_ops_enterprise`):** Employee accounts (`bcrypt` password hashes), JWT RBAC & login lockout tracking (`login_attempts`), login/logout session history, immutable employee activity audit logs, Operations floor tasks, and automatically reconciled approval/agent-activity mirrors.
-- **Local Generative AI & Offline Copilot:** Ollama for local NEXOS chat, grounded telemetry Q&A (`POST /api/nexos/chat`), and deterministic offline fallback.
+- **Generative AI & Offline Copilot:** Optional Google Gemini (`GEMINI_API_KEY`) for executive narratives, decision briefs, and grounded telemetry Q&A (`POST /api/ai/ask`), with deterministic offline fallback so every feature runs cleanly without external API access.
 
 ---
 
@@ -44,10 +44,7 @@ Copy `.env.example` to `.env` and adjust as needed:
 | `MONGO_URI` | `mongodb://127.0.0.1:27017/` | MongoDB connection URI |
 | `MONGO_DB` | `nexus_ops_enterprise` | MongoDB database name |
 | `JWT_SECRET` | dev fallback | Secret key for signing JWT bearer tokens |
-| `NEXOS_AI_ENABLED` | `true` | Enables or disables NEXOS Ollama inference |
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | Local Ollama runtime URL |
-| `OLLAMA_MODEL` | `qwen2.5:3b` | Locally installed Ollama model |
-| `OLLAMA_TIMEOUT_SECONDS` | `30` | Ollama request timeout |
+| `GEMINI_API_KEY` | *(empty)* | Optional Google Gemini API key (offline deterministic fallback used if unset) |
 
 ---
 
@@ -101,9 +98,3 @@ python scripts/reproduce_demo.py
 ```
 
 In the UI, Administrators can reset operational SQLite + mirrored MongoDB data anytime via **Reset Demo** (`POST /api/reset`).
-
-## Added: NEXOS LLM Lab
-
-A new **NEXOS LLM Lab** entry has been added to the existing landing page. It opens a separate feature view using the site's existing Nexus visual theme and leaves current dashboard pages, navigation, and agent workflows unchanged. The page includes dataset upload UI, training status, model blueprint, and a prompt playground.
-
-An educational mini Transformer training script is included at `nexos_llm/train.py` and trains from random initialization (no pretrained LLM or hosted model API). See `nexos_llm/README.md` for setup and commands. The page UI is currently a frontend workflow/demo and is not yet wired to the Python training process; the README states this clearly.

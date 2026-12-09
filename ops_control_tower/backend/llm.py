@@ -1,18 +1,45 @@
 import json
+import os
+import urllib.request
 from typing import Any
 
-from backend.nexos import generate
 
-
-def _ollama_text(prompt: str, timeout_hint: float = 4.0) -> str | None:
-    del timeout_hint
+def _call_gemini(prompt: str, timeout: float = 4.0) -> str | None:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
     try:
-        return str(generate(prompt, temperature=0.2).get("answer") or "").strip() or None
-    except RuntimeError:
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"gemini-2.5-flash:generateContent?key={api_key}"
+        )
+        payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            text = (
+                data.get("candidates", [{}])[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+                .strip()
+            )
+            return text or None
+    except Exception:
         return None
 
 
 def generate_executive_summary(kpis: dict[str, Any], alerts: list[str]) -> dict[str, Any]:
+    """
+    Produces an executive management narrative.
+    Uses Gemini API optionally when GEMINI_API_KEY is configured;
+    always falls back cleanly to deterministic Python synthesis with zero errors.
+    """
     fallback_text = (
         f"Control Tower is monitoring {kpis.get('orders', 0)} active orders worth "
         f"₹{kpis.get('revenue', 0):,.0f}. Currently {kpis.get('pending', 0)} approvals await "
@@ -28,18 +55,23 @@ def generate_executive_summary(kpis: dict[str, Any], alerts: list[str]) -> dict[
         f"these deterministic metrics: {json.dumps(kpis)}. Top alerts: {json.dumps(alerts[:4])}. "
         "Do not invent numbers."
     )
-    text = _ollama_text(prompt)
+    text = _call_gemini(prompt, timeout=4.0)
     if text:
-        return {"mode": "ollama", "text": text}
+        return {"mode": "gemini", "text": text}
     return {"mode": "deterministic", "text": fallback_text}
 
 
 def generate_approval_decision_brief(debate_data: dict[str, Any]) -> dict[str, Any]:
+    """
+    Generates a structured Executive Decision Brief for a pending approval
+    from the Propose-Critique-Resolve agent debate. Falls back cleanly offline.
+    """
+    order_id = debate_data.get("order_id", "")
     confidence = debate_data.get("confidence_score", 80)
     rec_vendor = debate_data.get("recommended_vendor", "Selected Vendor")
     total_spend = float(debate_data.get("total_exposure", 0))
     slack = int(debate_data.get("slack_days", 0))
-    order_id = debate_data.get("order_id", "")
+
     fallback = {
         "mode": "deterministic",
         "headline": f"{order_id}: {rec_vendor} recommended (Confidence {confidence}%)",
@@ -49,23 +81,24 @@ def generate_approval_decision_brief(debate_data: dict[str, Any]) -> dict[str, A
         ),
         "risk_note": debate_data.get("escalation_reason", "Requires human sign-off per policy matrix."),
     }
+
     prompt = (
         "Return strict JSON with keys headline, rationale, risk_note (max 25 words each). "
-        f"Summarize this verified multi-agent debate without inventing numbers: {json.dumps(debate_data)}"
+        f"Summarize this multi-agent debate without inventing numbers: {json.dumps(debate_data)}"
     )
-    raw = _ollama_text(prompt)
+    raw = _call_gemini(prompt, timeout=3.5)
     if raw:
         cleaned = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
         try:
             parsed = json.loads(cleaned)
             if isinstance(parsed, dict) and parsed.get("headline") and parsed.get("rationale"):
                 return {
-                    "mode": "ollama",
+                    "mode": "gemini",
                     "headline": str(parsed["headline"]),
                     "rationale": str(parsed["rationale"]),
                     "risk_note": str(parsed.get("risk_note", fallback["risk_note"])),
                 }
-        except json.JSONDecodeError:
+        except Exception:
             pass
     return fallback
 
@@ -75,6 +108,10 @@ def answer_ops_query(
     state_snapshot: dict[str, Any],
     mongo_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    """
+    Grounded natural-language Q&A over live SQLite + MongoDB telemetry.
+    Uses Gemini when available, with deterministic Python synthesis offline.
+    """
     q = (question or "").strip()
     kpis = state_snapshot.get("kpis", {})
     low_stock = [
@@ -94,6 +131,7 @@ def answer_ops_query(
     ]
     fin = state_snapshot.get("finance_summary", {})
     roi = state_snapshot.get("roi_metrics", {})
+
     context_obj = {
         "kpis": kpis,
         "low_stock": low_stock[:6],
@@ -103,28 +141,30 @@ def answer_ops_query(
         "roi_metrics": roi,
         "monitoring_summary": mongo_summary or {},
     }
+
     prompt = (
-        "You are the NEXOS enterprise operations assistant. Explain the user's question using ONLY "
-        f"this verified snapshot. Separate verified facts, recommendations, and required human approval. "
-        f"Do not execute actions or invent data. Verified data: {json.dumps(context_obj)}. "
-        f"Question: {q}"
+        "You are the NEXUS OPS AI Copilot. Answer the operator question concisely using ONLY "
+        f"this verified enterprise snapshot: {json.dumps(context_obj)}. Question: {q}"
     )
-    ollama_answer = _ollama_text(prompt)
-    if ollama_answer:
-        return {"mode": "ollama", "answer": ollama_answer, "context": context_obj}
+    gem_answer = _call_gemini(prompt, timeout=4.5)
+    if gem_answer:
+        return {"mode": "gemini", "answer": gem_answer, "context": context_obj}
 
     q_low = q.lower()
     if any(k in q_low for k in ("stock", "inventory", "material", "shortage")):
-        ans = f"Inventory Alert Summary: {len(low_stock)} item(s) below optimal stock: " + (
-            ", ".join(low_stock) if low_stock else "All materials are healthy."
+        ans = (
+            f"Inventory Alert Summary: {len(low_stock)} item(s) below optimal stock: "
+            + (", ".join(low_stock) if low_stock else "All materials are healthy.")
         )
     elif any(k in q_low for k in ("approv", "pending", "decision")):
-        ans = f"Pending Approvals ({len(pending_aps)}): " + (
-            ", ".join(pending_aps) if pending_aps else "No pending approvals right now."
+        ans = (
+            f"Pending Approvals ({len(pending_aps)}): "
+            + (", ".join(pending_aps) if pending_aps else "No pending approvals right now.")
         )
     elif any(k in q_low for k in ("delay", "risk", "order", "sla")):
-        ans = f"Order Risk Summary: {len(at_risk_orders)} order(s) flagged: " + (
-            ", ".join(at_risk_orders) if at_risk_orders else "All active orders are on schedule."
+        ans = (
+            f"Order Risk Summary: {len(at_risk_orders)} order(s) flagged: "
+            + (", ".join(at_risk_orders) if at_risk_orders else "All active orders are on schedule.")
         )
     elif any(k in q_low for k in ("finance", "invoice", "cost", "roi", "saving")):
         ans = (
@@ -138,4 +178,5 @@ def answer_ops_query(
             f"{kpis.get('pending', 0)} pending approvals, {len(low_stock)} stock alerts, "
             f"and {fin.get('total_anomalies', 0)} finance anomalies."
         )
+
     return {"mode": "deterministic", "answer": ans, "context": context_obj}

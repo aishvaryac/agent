@@ -18,8 +18,7 @@ Core Python backend for **NEXUS OPS**, paired with the root pure JavaScript Reac
   - `backend/agents/ops.py`: Strict material-arrival production gating, QA, dispatch, and finite 2-line EDD capacity queuing (`compute_capacity_schedule`).
   - `backend/orchestrator.py`: Executes all agents in deterministic sequence (`Inventory → Procurement → Transport → Finance → Operations → Orchestrator`), runs Propose–Critique–Resolve debate with confidence escalation, enforces human approvals, and runs delay cascade recovery.
   - `backend/monitor_worker.py`: Autonomous background monitor running `run_proactive_scan` every 45 seconds.
-  - `backend/nexos.py`: Local Ollama model management and NEXOS agent routing.
-  - `backend/llm.py`: Ollama synthesis + offline deterministic fallback for executive summaries, per-approval decision briefs, and `POST /api/ai/ask`.
+  - `backend/llm.py`: Optional Gemini synthesis + offline deterministic fallback for executive summaries, per-approval decision briefs, and `POST /api/ai/ask`.
 
 ---
 

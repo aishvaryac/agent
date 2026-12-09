@@ -2,5 +2,7 @@
   "name": "NEXUS OPS — AI-Powered Enterprise Automation & Control Tower",
   "description": "AI-powered multi-agent enterprise automation platform coordinating inventory, procurement, finance, transport, and operations with SQLite persistence and human-in-the-loop approvals.",
   "requestFramePermissions": [],
-  "capabilities": []
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

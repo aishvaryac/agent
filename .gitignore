@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# AI Studio artifacts (large binary files — do not commit)
+.aistudio/
+
+# Large generated assets
+public/assets/aistudio/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+nexos_llm/checkpoints/

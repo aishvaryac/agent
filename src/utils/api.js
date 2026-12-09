@@ -1,5 +1,16 @@
 const TOKEN_KEY = 'nexus_ops_jwt_token';
 
+// Vercel hosts the React app; Flask runs separately on Render.
+// Configure VITE_API_BASE_URL in Vercel to override this deployment URL.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://agent-1-emga.onrender.com')
+  .trim()
+  .replace(/\/+$/, '');
+
+function resolveApiUrl(input) {
+  if (typeof input !== 'string' || !input.startsWith('/api/')) return input;
+  return `${API_BASE_URL}${input}`;
+}
+
 export function getStoredToken() {
   try {
     return window.localStorage.getItem(TOKEN_KEY);
@@ -29,5 +40,5 @@ export async function authFetch(input, init = {}) {
   if (init.body && typeof init.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  return fetch(input, { ...init, headers });
+  return fetch(resolveApiUrl(input), { ...init, headers });
 }

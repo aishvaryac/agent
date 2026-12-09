@@ -20,7 +20,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { NexusLogoMark } from './NexusIcons.jsx';
-import { setStoredToken } from '../utils/api.js';
+import { authFetch, setStoredToken } from '../utils/api.js';
 
 const DEMO_ACCOUNTS = [
   {
@@ -120,7 +120,7 @@ export const AuthView = ({ onLoginSuccess, onBackHome }) => {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await authFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: identifier.trim(), password }),

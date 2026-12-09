@@ -51,6 +51,18 @@ DIST_DIR = os.path.join(ROOT_DIR, "dist")
 LEGACY_FRONTEND_DIR = os.path.join(TOWER_DIR, "frontend")
 
 app = Flask(__name__, static_folder=None)
+
+@app.after_request
+def add_api_cors_headers(response):
+    # The React frontend is deployed on Vercel and the Flask API on Render.
+    # Bearer-token auth is used; cookies/credentialed CORS are not required.
+    if request.path.startswith("/api/"):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        response.headers["Access-Control-Max-Age"] = "86400"
+    return response
+
 app.register_blueprint(auth_bp)
 app.register_blueprint(admin_bp)
 
